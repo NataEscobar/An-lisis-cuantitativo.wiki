@@ -103,7 +103,7 @@
 <h3>10.1. Análisis por grupos con <code>dplyr</code></h3>
 <p>Ahora crea un data frame con las siguientes variables:</p>
 <pre><code class="language-r">
-libreria(dplyr)
+library(dplyr)
 personas <- tibble(
   nombre = c("Ana", "Luis", "Sofía", "Carlos", "María", "Julián", "Camila", "Pedro"),
   sexo = c("F", "M", "F", "M", "F", "M", "F", "M"),
