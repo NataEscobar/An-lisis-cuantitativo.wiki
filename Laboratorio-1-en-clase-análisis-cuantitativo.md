@@ -83,11 +83,13 @@
   <p><strong>Pregunta:</strong> ¿Cómo escribirías una condición para los ingresos iguales o menores a $1.000.000?</p>
 
   <h2>9. Datos aleatorios</h2>
-  <p>Genera una muestra aleatoria de 5 letras:</p>
+  <p>De esta manera puedes generar una muestra aleatoria de 5 letras:</p>
   <pre><code class="language-r">
   sample(LETTERS, 5)
   </code></pre>
-  <p><strong>Reto:</strong> Crea una muestra de 100 observaciones normales con media 0 y desviación estándar 1. Usa <code>rnorm()</code>.</p>
+  <p>Crea una muestra de 7 letras y en un comentario escribe que letras te salieron</p>
+
+  <p> Crea una muestra de 100 observaciones normales con media 0 y desviación estándar 1. Usa <code>rnorm()</code>.</p>
 
   <h2>10. Funciones estadísticas</h2>
   <p>Usa este vector de alturas y calcula:</p>
