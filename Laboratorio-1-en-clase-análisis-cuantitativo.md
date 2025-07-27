@@ -88,8 +88,7 @@
   sample(LETTERS, 5)
   </code></pre>
   <p>Crea una muestra de 7 letras y en un comentario escribe que letras te salieron</p>
-
-  <p> Crea una muestra de 100 observaciones normales con media 0 y desviación estándar 1. Usa <code>rnorm()</code>.</p>
+  <p>Crea una muestra de 100 observaciones normales con media 0 y desviación estándar 1. Usa <code>rnorm()</code>.</p>
 
   <h2>10. Funciones estadísticas</h2>
   <p>Usa este vector de alturas y calcula:</p>
@@ -108,9 +107,10 @@
   rm(list = ls())
   load("mis_datos.RData")
   </code></pre>
+  <p>Explica que hiciste en cada línea de código en un comentario</p>
 
   <h2>12. Desafío final</h2>
-  <p>Imagina que trabajas en una panadería. Crea las siguientes variables:</p>
+  <p>Imagina que trabajas en una panadería. Crea las siguientes variables, debes inventarte los valores (recuerda que todos los vectores deben tener el mismo tamaño):</p>
   <ul>
     <li>Nombre de los productos (vector de texto)</li>
     <li>Precios unitarios (vector numérico)</li>
