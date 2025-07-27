@@ -79,7 +79,6 @@
   <p>Crea un vector de ingresos mensuales y usa lógica para filtrar los que superan $1.200.000:</p>
   <pre><code class="language-r">
   ingresos <- c(1000000, 1500000, 1200000, 900000, 1800000)
-  ingresos[ingresos > 1200000]
   </code></pre>
   <p><strong>Pregunta:</strong> ¿Cómo escribirías una condición para los ingresos iguales o menores a $1.000.000?</p>
 
