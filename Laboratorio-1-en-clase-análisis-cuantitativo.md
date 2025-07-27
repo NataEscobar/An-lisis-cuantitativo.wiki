@@ -91,14 +91,16 @@
   <p>Crea una muestra de 100 observaciones normales con media 0 y desviación estándar 1. Usa <code>rnorm()</code>.</p>
 
   <h2>10. Funciones estadísticas</h2>
-  <p>Usa este vector de alturas y calcula:</p>
+  <p>Usa este vector de alturas para calcular los siguientes indicadores estadísticos:</p>
   <pre><code class="language-r">
   alturas <- c(1.65, 1.70, 1.75, 1.60, 1.80, 1.72)
-  mean(alturas)
-  sd(alturas)
-  summary(alturas)
   </code></pre>
-  <p><strong>Exploración:</strong> ¿Qué información da <code>summary()</code> que no dan las otras dos?</p>
+  <ul>
+    <li>Media</li>
+    <li>Desviación estándar</li>
+    <li>Resumen estadístico</li>
+  </ul>
+  <p><strong>Exploración:</strong> ¿Qué función te permite obtener todos esos resultados de forma resumida?</p>
 
   <h2>11. Guardar y cargar objetos</h2>
   <p>Guarda las variables creadas y practica la limpieza del entorno y recarga de datos:</p>
