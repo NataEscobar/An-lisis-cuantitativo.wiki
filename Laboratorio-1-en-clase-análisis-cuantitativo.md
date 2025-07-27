@@ -54,7 +54,6 @@
     <li>Edad más alta</li>
     <li>Cuántos valores son mayores de 30</li>
   </ul>
-  <pre><code class="language-r">
   </code></pre>
 
   <h2>6. Vectores de texto</h2>
