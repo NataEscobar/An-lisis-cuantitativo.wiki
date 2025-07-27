@@ -98,9 +98,25 @@
   <ul>
     <li>Media</li>
     <li>Desviación estándar</li>
-    <li>Resumen estadístico</li>
+    <li>Resumen estadístico (summary)</li>
   </ul>
-  <p><strong>Exploración:</strong> ¿Qué función te permite obtener todos esos resultados de forma resumida?</p>
+<h3>10.1. Análisis por grupos con <code>dplyr</code></h3>
+<p>Ahora crea un data frame con las siguientes variables:</p>
+<pre><code class="language-r">
+libreria(dplyr)
+personas <- tibble(
+  nombre = c("Ana", "Luis", "Sofía", "Carlos", "María", "Julián", "Camila", "Pedro"),
+  sexo = c("F", "M", "F", "M", "F", "M", "F", "M"),
+  edad = c(23, 35, 29, 41, 31, 27, 30, 38),
+  estatura = c(1.65, 1.80, 1.70, 1.75, 1.68, 1.73, 1.66, 1.78)
+)
+</code></pre>
+<p>Usando <code>dplyr</code>, responde:</p>
+<ul>
+  <li>¿Cuál es la estatura promedio por sexo?</li>
+  <li>¿Cuál es la edad mínima y máxima por sexo?</li>
+  <li>¿Cuántas personas hay en cada grupo de sexo?</li>
+</ul>
 
   <h2>11. Guardar y cargar objetos</h2>
   <p>Guarda las variables creadas y practica la limpieza del entorno y recarga de datos:</p>
