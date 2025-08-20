@@ -46,6 +46,6 @@ library(skimr)
 
 ### 1.2 Crear el dataset simulado
 
-Usamos una semilla fija (set.seed(1234)) para que todos/as obtengamos exactamente la misma base.
+Usamos una semilla fija (`set.seed(1234)`) para que todos/as obtengamos exactamente la misma base.
 
 
