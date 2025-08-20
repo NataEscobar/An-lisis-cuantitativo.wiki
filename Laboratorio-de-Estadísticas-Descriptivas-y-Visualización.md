@@ -449,3 +449,120 @@ Ejemplo inventado: estudiantes de 25 a 30 años en Cali participan más en **clu
 * **Investigación social**: dar más peso a ciertos grupos de interés (por ejemplo, líderes comunitarios frente a población general).
 
 
+¡Perfecto, Natalia! 🙌
+Entiendo: no basta con mostrar el código y la interpretación final, sino que hay que **explicar paso a paso cómo llegamos a esos gráficos** para que los estudiantes lo puedan **replicar y entender**.
+
+Aquí te reescribo la parte de **visualización de medidas de tendencia central** en **Markdown**, con explicaciones detalladas de cómo se construye cada gráfico, por qué usamos ciertos elementos (`geom_histogram`, `geom_vline`, etc.) y qué significa lo que aparece en la visualización.
+
+---
+
+````markdown
+## 3.8 Visualización de medidas de tendencia central  
+
+Además de calcular los valores numéricos de la media, la mediana y la moda, es importante **ver cómo se ubican estas medidas en la distribución de los datos**.  
+Para esto vamos a crear tres tipos de gráficos:  
+
+1. Un histograma con líneas de media y mediana.  
+2. Un boxplot que resalta la mediana.  
+3. Un gráfico de barras para mostrar la moda en variables categóricas.  
+
+---
+
+### 3.8.1 Histograma con la media y la mediana  
+
+Un histograma nos permite ver **cómo se distribuye una variable numérica**.  
+En este caso, vamos a graficar las **horas de cuidado no remunerado**.  
+
+```r
+# Histograma de horas de cuidado con líneas de media y mediana
+ggplot(datos, aes(x = horas_cuidado)) + 
+  geom_histogram(binwidth = 2, fill = "lightblue", color = "black") + 
+  geom_vline(aes(xintercept = mean(horas_cuidado)), 
+             color = "red", linetype = "dashed", size = 1) + 
+  geom_vline(aes(xintercept = median(horas_cuidado)), 
+             color = "blue", linetype = "dotted", size = 1) +
+  labs(title = "Distribución de horas de cuidado",
+       subtitle = "Línea roja = media | Línea azul = mediana",
+       x = "Horas semanales de cuidado",
+       y = "Número de estudiantes")
+````
+
+**Cómo construimos el gráfico:**
+
+* `geom_histogram(binwidth = 2)` → divide las horas de cuidado en intervalos de 2 horas y cuenta cuántos estudiantes caen en cada intervalo.
+* `geom_vline(... mean(...))` → agrega una **línea vertical en el valor de la media** (color rojo, línea discontinua).
+* `geom_vline(... median(...))` → agrega una **línea vertical en el valor de la mediana** (color azul, línea punteada).
+* `labs(...)` → agrega título, subtítulo y etiquetas a los ejes.
+
+**Interpretación (ejemplo inventado):**
+La línea roja (media) se ubica un poco a la derecha de la azul (mediana).
+Esto significa que unos pocos estudiantes con **muchas horas de cuidado (más de 30 horas semanales)** elevan el promedio.
+En un ejemplo ficticio local: algunas estudiantes en Cali que son madres jóvenes podrían dedicar más de 35 horas semanales, lo que explica esta diferencia.
+
+---
+
+### 3.8.2 Boxplot con la mediana
+
+El **boxplot** o diagrama de caja muestra los **cuartiles** de una variable numérica, además de resaltar claramente la **mediana**.
+
+```r
+# Boxplot de horas de lectura recreativa
+ggplot(datos, aes(y = horas_lectura)) +
+  geom_boxplot(fill = "lightgreen", alpha = 0.6) +
+  labs(title = "Distribución de horas de lectura recreativa",
+       y = "Horas semanales")
+```
+
+**Cómo construimos el gráfico:**
+
+* `aes(y = horas_lectura)` → indicamos que queremos graficar la variable en el eje vertical.
+* `geom_boxplot()` → crea la caja y los bigotes:
+
+  * La **línea en el centro** de la caja = mediana.
+  * Los bordes de la caja = cuartil inferior (25%) y cuartil superior (75%).
+  * Los "bigotes" muestran valores cercanos a los extremos.
+  * Los puntos fuera de los bigotes serían valores atípicos (outliers).
+
+**Interpretación (ejemplo inventado):**
+La mediana está en **6 horas semanales**, lo que significa que la mitad de los estudiantes lee menos de 6 horas y la otra mitad más de 6.
+La caja muestra que la mayoría de estudiantes leen entre 3 y 9 horas.
+Algunos pocos reportan **más de 15 horas de lectura semanal**, lo que refleja perfiles atípicos de lectores intensivos (por ejemplo, estudiantes de Literatura en Cali que participan en clubes de lectura).
+
+---
+
+### 3.8.3 Gráfico de barras para la moda
+
+La moda en variables categóricas se representa muy bien con un gráfico de barras.
+Aquí graficaremos la variable **género**.
+
+```r
+# Gráfico de barras para género
+ggplot(datos, aes(x = genero)) +
+  geom_bar(fill = "orange", color = "black") +
+  labs(title = "Distribución de género en la muestra",
+       x = "Género",
+       y = "Número de estudiantes")
+```
+
+**Cómo construimos el gráfico:**
+
+* `aes(x = genero)` → usamos la variable categórica `genero` en el eje horizontal.
+* `geom_bar()` → cuenta cuántas veces aparece cada categoría y dibuja barras proporcionales a esas frecuencias.
+* `fill` y `color` → dan color a las barras y los bordes.
+
+**Interpretación (ejemplo inventado):**
+El gráfico muestra que la categoría más frecuente es **Mujer**.
+Esto coincide con la moda que ya habíamos calculado.
+En un contexto ficticio local: en facultades de humanidades de Cali, cerca del **65% de la matrícula corresponde a mujeres**, lo que refleja la feminización de estas carreras.
+
+---
+
+### 3.8.4 Reflexión con apoyo visual
+
+1. En el histograma, ¿cómo se refleja la diferencia entre media y mediana en la posición de las líneas?
+2. ¿Qué ventajas tiene el boxplot frente a solo calcular la mediana?
+3. ¿Por qué el gráfico de barras es más intuitivo que el cálculo numérico de la moda en variables categóricas?
+4. ¿Qué otras variables de tu propia base podrías visualizar de esta forma para reforzar lo aprendido?
+
+
+
