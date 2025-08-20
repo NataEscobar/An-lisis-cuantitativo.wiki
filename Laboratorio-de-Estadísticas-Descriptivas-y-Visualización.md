@@ -563,5 +563,181 @@ En un contexto ficticio local: en facultades de humanidades de Cali, cerca del *
 3. ¿Por qué el gráfico de barras es más intuitivo que el cálculo numérico de la moda en variables categóricas?
 4. ¿Qué otras variables de tu propia base podrías visualizar de esta forma para reforzar lo aprendido?
 
+¡Excelente, Natalia! 🙌
+Sigamos con la **sección de medidas de dispersión**, paso a paso, clara para estudiantes de humanidades y en formato **Markdown** listo para tu wiki de GitHub.
+
+---
+
+# 4. Medidas de dispersión  
+
+Mientras que las **medidas de tendencia central** (media, mediana, moda) nos dicen **dónde se concentran los datos**, las **medidas de dispersión** nos muestran **qué tanto varían**.  
+
+Dos grupos de estudiantes pueden tener la misma media de horas de lectura (6 horas semanales), pero si en un grupo todos leen entre 5 y 7 horas, y en otro algunos leen 1 hora y otros 15, la **dispersión** es distinta.  
+
+En esta sección vamos a trabajar con:  
+
+1. **Rango**
+2. **Desviación media absoluta** 
+3. **Varianza**  
+4. **Desviación estándar**  
+5. **Coeficiente de variación**  
+6. **Rango intercuartílico (IQR)**  
+
+---
+
+## 4.1 Rango  
+
+El **rango** es la diferencia entre el valor máximo y el mínimo.  
+
+```r
+# Rango de horas de cuidado
+min_cuidado <- min(datos$horas_cuidado)
+max_cuidado <- max(datos$horas_cuidado)
+rango_cuidado <- max_cuidado - min_cuidado
+
+min_cuidado; max_cuidado; rango_cuidado
+````
+
+**Cómo leer esto:**
+
+* `min(datos$horas_cuidado)` → valor mínimo observado.
+* `max(datos$horas_cuidado)` → valor máximo observado.
+* La diferencia = rango.
+
+**Interpretación (ejemplo inventado):**
+Si el mínimo es 0 y el máximo 36 horas, el rango es **36 horas**.
+Esto significa que hay estudiantes que **no dedican tiempo al cuidado** y otros que dedican casi una jornada laboral completa a la semana.
+
+---
+
+¡Perfecto, Natalia! 🙌
+Vamos a enriquecer la sección de **dispersión** agregando dos medidas más que son muy útiles y fáciles de explicar a estudiantes de humanidades:
+
+* **Desviación media absoluta (DMA o MAD)**
+* **Varianza** (con un poco más de detalle, porque ya la nombramos pero la pasamos rápido).
+
+Aquí te paso la actualización en **Markdown** lista para tu wiki:
+
+---
+
+````markdown
+# 4. Medidas de dispersión (complemento)  
+
+Además del rango, la desviación estándar, el coeficiente de variación y el rango intercuartílico, existen otras medidas que también nos ayudan a entender la variabilidad de los datos.  
+
+En esta parte agregamos:  
+
+- **Desviación media absoluta (MAD)**  
+- **Varianza (explicada con más detalle)**  
+
+---
+
+## 4.2 Desviación media absoluta (DMA o MAD)  
+
+La **desviación media absoluta** mide el **promedio de las distancias absolutas** entre cada dato y la media.  
+
+A diferencia de la varianza, **no eleva las diferencias al cuadrado**, por lo que es menos sensible a valores extremos.  
+
+```r
+# Desviación media absoluta de horas de lectura
+mad_lectura <- mean(abs(datos$horas_lectura - mean(datos$horas_lectura)))
+mad_lectura
+````
+
+**Cómo leer esto:**
+
+1. Restamos cada valor a la media.
+2. Tomamos el valor absoluto (sin signos negativos).
+3. Promediamos todas esas distancias.
+
+**Interpretación (ejemplo inventado):**
+Si la media de horas de lectura es 6 y la MAD es 2.5, significa que, en promedio, cada estudiante se aleja **2.5 horas de la media**.
+Esto nos da una idea intuitiva de “cuánto varían” los estudiantes alrededor del promedio sin exagerar la influencia de quienes leen muchísimo.
+
+---
+
+## 4.3 Varianza
+
+La **varianza** mide cuánto se alejan en promedio los valores respecto a la media, pero lo hace en **unidades cuadradas**, por eso no siempre es intuitiva.
+
+```r
+# Varianza de horas de lectura
+var_lectura <- var(datos$horas_lectura)
+var_lectura
+```
+
+**Cómo leer esto:**
+
+* La función `var()` calcula la varianza.
+* Si la media de horas de lectura es 6 y la varianza resulta ser 9, eso significa que, en promedio, las diferencias respecto a la media son “grandes” (en este caso, raíz de 9 = 3 horas).
+
+---
+
+## 4.4 Desviación estándar
+
+La **desviación estándar (DE)** es la raíz cuadrada de la varianza y está en las **mismas unidades de la variable**.
+Esto facilita la interpretación.
+
+```r
+# Desviación estándar de horas de lectura
+sd_lectura <- sd(datos$horas_lectura)
+sd_lectura
+```
+
+**Interpretación (ejemplo inventado):**
+Si la media de lectura es 6 horas y la desviación estándar es 3:
+
+* La mayoría de estudiantes leen entre **3 y 9 horas semanales** (media ± DE).
+* Esto indica que el hábito de lectura es **bastante variable**: algunos leen muy poco y otros mucho más.
+
+---
+
+## 4.5 Coeficiente de variación (CV)
+
+El **coeficiente de variación** estandariza la dispersión dividiendo la desviación estándar entre la media.
+Sirve para **comparar variables con medias diferentes**.
+
+```r
+# Coeficiente de variación de horas de cuidado
+cv_cuidado <- sd(datos$horas_cuidado) / mean(datos$horas_cuidado)
+cv_cuidado
+```
+
+**Interpretación (ejemplo inventado):**
+
+* Supongamos que el CV = 0.45 (45%).
+* Esto significa que la dispersión equivale al 45% de la media.
+* Comparado con horas de lectura (CV = 0.30), vemos que **el cuidado es más desigualmente distribuido**: algunos estudiantes casi no cuidan y otros cuidan demasiado.
+
+---
+
+## 4.6 Rango intercuartílico (IQR)
+
+El **IQR** mide la diferencia entre el cuartil 75 y el cuartil 25, es decir, el rango donde se encuentra el **50% central de los datos**.
+
+```r
+# IQR de horas de lectura
+iqr_lectura <- IQR(datos$horas_lectura)
+summary(datos$horas_lectura) # Para ver los cuartiles
+iqr_lectura
+```
+
+**Interpretación (ejemplo inventado):**
+
+* Si el Q1 = 3 horas y el Q3 = 9 horas, entonces el IQR = 6.
+* Esto significa que la mitad central de los estudiantes leen entre **3 y 9 horas semanales**.
+* El IQR es útil porque **no se afecta por valores extremos**, a diferencia del rango.
+
+---
+
+4.9 Comparación rápida de medidas
+
+* Rango: diferencia entre máximo y mínimo, pero muy sensible a casos extremos.
+* MAD: distancia promedio simple a la media, más robusta y fácil de interpretar.
+* Varianza: usa el cuadrado de las diferencias, resalta la influencia de valores alejados.
+* Desviación estándar: raíz de la varianza, se interpreta en las mismas unidades que los datos.
+* Coeficiente de variación (CV): dispersión relativa a la media, útil para comparar variables distintas.
+* IQR: dispersión del 50% central, robusta a valores extremos.
+
 
 
