@@ -979,6 +979,183 @@ La distribución de los datos nos permite ver más allá de los promedios:
 * En las **horas de cuidado**, la distribución es asimétrica y con alta curtosis: muchos estudiantes dedican pocas horas, pero unos pocos cargan con una gran cantidad de tiempo, lo cual evidencia desigualdades en las responsabilidades de cuidado.
 
 
+¡Perfecto, Natalia! 🚀
+Entonces rehacemos esta sección usando **`dplyr`** para que tus estudiantes aprendan a agrupar y calcular medidas de forma eficiente. Te dejo la versión en **Markdown** lista para GitHub Wiki, con ejemplos, salidas esperadas y explicaciones detalladas.
+
+---
+
+# 6. Tablas y medidas para variables categóricas con `dplyr`
+
+En lugar de usar solo `table()` o funciones básicas, podemos utilizar **`dplyr`** para calcular **muchas medidas a partir de categorías**.  
+Esto es más flexible, claro y escalable cuando trabajamos con bases de datos grandes.  
+
+---
+
+## 6.1 Frecuencia absoluta y relativa  
+
+Queremos saber cuántos estudiantes hay por **género** y qué porcentaje representan.
+
+```r
+library(dplyr)
+
+datos %>%
+  group_by(genero) %>%
+  summarise(
+    n = n(),
+    porcentaje = round((n() / nrow(datos)) * 100, 1)
+  )
+````
+
+**Salida esperada (ejemplo inventado):**
+
+```
+# A tibble: 2 × 3
+  genero       n porcentaje
+  <chr>    <int>      <dbl>
+1 Femenino    28       56.0
+2 Masculino   22       44.0
+```
+
+**Interpretación (ejemplo inventado):**
+El 56% de la muestra son mujeres y el 44% hombres. Esto coincide con tendencias en programas de ciencias sociales en Cali, donde suele haber más matrícula femenina.
+
+---
+
+## 6.2 Tablas cruzadas con medidas adicionales
+
+Podemos combinar **dos variables categóricas** (ej. `genero` y `semestre`) y calcular distintas medidas descriptivas de una tercera variable (ej. `horas_cuidado`).
+
+```r
+datos %>%
+  group_by(genero, semestre) %>%
+  summarise(
+    n = n(),
+    media_cuidado = mean(horas_cuidado),
+    mediana_cuidado = median(horas_cuidado),
+    sd_cuidado = sd(horas_cuidado)
+  )
+```
+
+**Salida esperada (ejemplo inventado):**
+
+```
+# A tibble: 10 × 5
+# Groups:   genero [2]
+   genero   semestre     n media_cuidado mediana_cuidado sd_cuidado
+   <chr>       <int> <int>         <dbl>           <dbl>      <dbl>
+ 1 Femenino        1     4          9.2             8.5        3.1
+ 2 Femenino        3     6         12.1            12.0        2.9
+ 3 Femenino        5     8         14.3            14.5        4.0
+ 4 Femenino        7     5         13.2            13.0        2.7
+ 5 Femenino        9     5         15.1            15.0        3.2
+ 6 Masculino       1     6          8.5             9.0        3.5
+ 7 Masculino       3     4         10.8            11.0        2.8
+ 8 Masculino       5     5         11.7            12.0        3.1
+ 9 Masculino       7     3         12.5            13.0        2.6
+10 Masculino       9     4         13.1            13.0        3.0
+```
+
+**Interpretación (ejemplo inventado):**
+
+* Entre las mujeres de 5º semestre, la media de horas de cuidado es de 14.3, mayor que la de hombres (11.7).
+* En general, las mujeres dedican más horas al cuidado en todos los semestres, lo cual refleja desigualdades de género que también han sido documentadas en investigaciones locales en Cali.
+
+---
+
+## 6.3 Medidas de asociación simples (razones, proporciones)
+
+Con `dplyr` también podemos calcular proporciones y razones directamente.
+
+```r
+frecuencias <- datos %>%
+  group_by(genero) %>%
+  summarise(n = n())
+
+frecuencias %>%
+  mutate(
+    proporcion = n / sum(n),
+    razon_vs_hombres = n / n[genero == "Masculino"]
+  )
+```
+
+**Salida esperada (ejemplo inventado):**
+
+```
+# A tibble: 2 × 4
+  genero       n proporcion razon_vs_hombres
+  <chr>    <int>      <dbl>            <dbl>
+1 Femenino    28      0.56              1.27
+2 Masculino   22      0.44              1
+```
+
+**Interpretación:**
+
+* La proporción de mujeres es 0.56 (56%).
+* La razón mujeres/hombres es **1.27**, lo que significa que por cada hombre hay 1.27 mujeres.
+
+---
+
+## 6.4 Visualización con `ggplot2` y `dplyr`
+
+### a) Gráfico de barras
+
+```r
+datos %>%
+  count(genero) %>%
+  ggplot(aes(x = genero, y = n, fill = genero)) +
+  geom_col() +
+  labs(title = "Distribución de estudiantes por género",
+       x = "Género", y = "Frecuencia") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+**Interpretación:**
+El gráfico confirma la mayor representación femenina en la muestra.
+
+---
+
+### b) Barras apiladas
+
+```r
+datos %>%
+  count(semestre, genero) %>%
+  ggplot(aes(x = semestre, y = n, fill = genero)) +
+  geom_col() +
+  labs(title = "Distribución de género por semestre",
+       x = "Semestre", y = "Número de estudiantes") +
+  theme_minimal()
+```
+
+**Interpretación (ejemplo inventado):**
+En los semestres 3 y 5 predominan las mujeres, mientras que en el primer semestre la distribución es más equilibrada.
+
+---
+
+### c) Barras proporcionales (posición = "fill")
+
+```r
+datos %>%
+  count(semestre, genero) %>%
+  ggplot(aes(x = semestre, y = n, fill = genero)) +
+  geom_col(position = "fill") +
+  labs(title = "Proporción de género por semestre",
+       x = "Semestre", y = "Proporción") +
+  theme_minimal()
+```
+
+**Interpretación:**
+Este gráfico permite ver proporciones en lugar de cantidades absolutas, facilitando la comparación relativa.
+
+---
+
+## 6.5 Reflexión
+
+* Con `dplyr` podemos calcular **muchas estadísticas categóricas** en un solo flujo de trabajo.
+* Agrupar por una o varias categorías (`group_by`) nos permite entender desigualdades y patrones sociales.
+* La combinación `dplyr` + `ggplot2` es poderosa: primero resumimos datos, luego los visualizamos.
+
+En el contexto de humanidades y ciencias sociales, este tipo de análisis es muy útil para evidenciar **diferencias de género, cohorte, o lugar de residencia**, de forma clara y replicable.
 
 
 
