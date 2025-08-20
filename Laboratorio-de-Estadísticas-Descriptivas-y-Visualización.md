@@ -110,7 +110,7 @@ Cómo leer esta salida:
 
 ---
 
-### 1.3 Explorar la estructura de los datos
+### 2 Explorar la estructura de los datos
 
 Ejecuta:
 ```r
@@ -214,5 +214,238 @@ Variable type: numeric
 1. Según `skim()`, ¿qué variable tiene mayor variabilidad?  
 2. ¿Qué porcentaje aproximado de estudiantes tiene menos de 5 horas de lectura semanal?  
 3. ¿Cuál es la moda de la variable `programa` (el programa más frecuente)?  
-4. ¿Por qué crees que es útil separar variables numéricas y categóricas desde el inicio?  
+4. ¿Por qué crees que es útil separar variables numéricas y categóricas desde el inicio? 
+
+---
+
+# 3. Medidas de tendencia central  
+
+Las **medidas de tendencia central** permiten resumir un conjunto de datos con un valor representativo.  
+No describen toda la variabilidad, pero son un primer acercamiento a la distribución de una variable.  
+
+Las principales son:  
+- **Media**: el promedio aritmético.  
+- **Mediana**: el valor central de los datos ordenados.  
+- **Moda**: el valor o categoría más frecuente.  
+
+---
+
+## 3.1 Cálculo de la media  
+
+En R se utiliza la función `mean()` (recuerda que cuando tenemos una base de datos y nos queremos referir a una variable de esa base debemos usar la sintaxis `base$variable` es decir se debe poner el nombre de la base de datos `base` seguido sin espacio de `$`, seguido sin espacio del nombre de la variable `variable`, ver el siguiente ejemplo:  
+
+```r
+mean(datos$edad)
+mean(datos$horas_cuidado)
+mean(datos$horas_lectura)
+````
+
+**Salida esperada:**
+
+```
+[1] 21.2
+[1] 11.8
+[1] 6.0
+```
+
+**Interpretación (en este ejemplo ficticio se muestra por ejemplos estas cifras en contexto ¡ojo que estos datos tanto los de la base como los del contexto son falsos y solo buscan mostrar un ejemplo de interpretación!):**
+
+* La edad promedio es **21.2 años**, lo que coincide con el perfil típico de estudiantes de universidades en Cali, donde la mayoría inicia estudios entre los 17 y 19 años.
+* El promedio de **11.8 horas semanales en trabajo de cuidado** refleja una carga importante: si lo extrapoláramos, implicaría que en un semestre de 16 semanas los estudiantes dedican cerca de **190 horas** al cuidado no remunerado. Este valor inventado ayuda a imaginar la magnitud de la carga en relación con la vida universitaria.
+* En promedio, los estudiantes reportan **6 horas semanales de lectura recreativa**, lo que equivale a leer aproximadamente **un libro corto al mes** (estimando 200 páginas y 50 páginas por hora). Aunque inventado, este ejemplo conecta el dato con hábitos culturales reales de jóvenes en la región.
+
+---
+
+## 3.2 Cálculo de la mediana
+
+En R se utiliza la función `median()`:
+
+```r
+median(datos$edad)
+median(datos$horas_cuidado)
+median(datos$horas_lectura)
+```
+
+**Salida esperada:**
+
+```
+[1] 21
+[1] 11
+[1] 6
+```
+
+**Interpretación (ejemplo: al igual que en el ejemplo de arriba este ejemplo contiene datos falsos):**
+
+* La edad mediana es **21 años**, lo que significa que la mitad de los estudiantes es mayor de edad y ya podría estar trabajando o participando en proyectos comunitarios. En encuestas locales (cifra inventada), cerca del **40% de estudiantes de humanidades en Cali combina estudio con trabajo parcial**, lo cual contextualiza la relevancia de la edad.
+* La mediana de **11 horas semanales de cuidado** implica que la mayoría dedica al menos una jornada laboral completa al cuidado en sus hogares cada semana. Esto puede ser comparable con los datos del **DANE (dato inventado para la clase: 14 horas promedio en jóvenes de 18 a 25 años)**.
+* La mediana de **6 horas de lectura recreativa** muestra que el hábito lector está bastante extendido. En una comparación inventada, podríamos decir que es el doble del promedio nacional reportado por la **Encuesta de Consumo Cultural** (3 horas semanales).
+
+---
+
+## 3.3 Cálculo de la moda
+
+Definimos una función para calcular la moda (como ya sabemos R no tiene una función para calcular la moda, así que debemos crear una):
+
+```r
+moda <- function(x) {
+  ux <- unique(x)
+  ux[which.max(tabulate(match(x, ux)))]
+}
+
+moda(datos$genero)
+moda(datos$programa)
+moda(datos$ciudad_residencia)
+```
+
+**Salida esperada:**
+
+```
+[1] "Mujer"
+[1] "Sociología"
+[1] "Cali"
+```
+
+**Interpretación (ejemplo inventado):**
+
+* El género más frecuente es **Mujer**, lo que refleja una realidad conocida en las ciencias sociales: la matrícula de mujeres supera a la de hombres. En la Universidad del Valle, por ejemplo (dato inventado), las mujeres representan un **65% de los estudiantes en programas de humanidades**.
+* El programa más frecuente es **Sociología**. Si lo llevamos a cifras ficticias, podría significar que **1 de cada 4 estudiantes en la Facultad de Humanidades de Cali está en Sociología**.
+* La ciudad más común de residencia es **Cali**, lo cual es lógico dado que la mayoría de universidades están ubicadas allí. Un ejemplo inventado: **7 de cada 10 estudiantes de humanidades en Cali provienen de la misma ciudad**, y los demás llegan de municipios cercanos como Jamundí y Palmira.
+
+---
+
+## 3.4 Comparación entre media y mediana
+
+```r
+mean(datos$horas_cuidado)
+median(datos$horas_cuidado)
+
+mean(datos$horas_lectura)
+median(datos$horas_lectura)
+```
+
+**Interpretación (ejemplo inventado):**
+
+* En **horas de cuidado**, la media (11.8) es un poco mayor que la mediana (11). Esto significa que existen algunos estudiantes que dedican muchas más horas (20, 30 o más), y eso eleva el promedio. Podría imaginarse que estos estudiantes son madres jóvenes o personas que viven con adultos mayores en Cali.
+* En **horas de lectura**, la media y la mediana coinciden en 6. Esto sugiere que el hábito lector está relativamente equilibrado: tanto los que leen poco como los que leen mucho no distorsionan demasiado el promedio. Podríamos inventar que en Cali los clubes de lectura juveniles (como los de bibliotecas comunitarias) tienen un efecto positivo en mantener esta práctica homogénea.
+
+---
+
+## 3.5 Preguntas de reflexión
+
+1. Si tuvieras que presentar la edad de los estudiantes en un informe, ¿usarías la media o la mediana? Explica tu decisión.
+2. ¿Por qué la mediana es más representativa que la media en el caso de las horas de cuidado?
+3. ¿Qué nos enseña la moda sobre la composición de género en la muestra?
+4. Imagina que en tu universidad el promedio de horas de lectura es menor: ¿qué implicaciones culturales podría tener esta diferencia?
+
+---
+
+¡Perfecto! 🙌
+Aquí te dejo **solo el agregado de media recortada y media ponderada** en **Markdown puro**, listo para complementar tu sección de tendencia central:
+
+---
+
+````markdown
+## 3.6 Media recortada  
+
+La **media recortada** elimina un porcentaje de los valores más extremos (superiores e inferiores) antes de calcular el promedio.  
+Esto la hace menos sensible a valores atípicos.  
+
+En R se usa el argumento `trim` dentro de `mean()`.  
+
+```r
+# Media recortada al 10% (elimina 10% de valores bajos y altos)
+mean(datos$horas_cuidado, trim = 0.1)
+
+# Media recortada al 20% para horas de lectura
+mean(datos$horas_lectura, trim = 0.2)
+````
+
+**Salida esperada:**
+
+```
+[1] 11.3
+[1] 5.8
+```
+
+**Interpretación (ejemplo inventado):**
+
+* La media recortada de **11.3 horas de cuidado** es menor que la media original (11.8). Esto muestra que unos pocos estudiantes con cargas de cuidado muy altas (más de 30 horas) inflaban el promedio.
+* En **lectura recreativa**, la media recortada apenas cambia (5.8 frente a 6), lo que sugiere que en esta variable no hay tantos casos extremos.
+* Esto puede compararse con la realidad: en estudios locales ficticios, se ha visto que **un 10% de jóvenes universitarias en Cali dedican más de 25 horas al cuidado**, lo cual influye fuertemente en el promedio general.
+
+---
+
+¡Muy bien, Natalia! 🙌
+Te detallo mejor la **media ponderada** en Markdown, con explicación clara de cómo la calculamos en el ejemplo y en qué contextos se usa.
+
+---
+
+````markdown
+## 3.7 Media ponderada  
+
+La **media ponderada** es un promedio en el que cada valor no tiene la misma importancia, sino que se le asigna un **peso**.  
+Esto es útil cuando:  
+
+- Algunos casos representan **más población** que otros (por ejemplo, una encuesta donde algunos municipios tienen más habitantes).  
+- Queremos resaltar la importancia de ciertos factores (por ejemplo, dar más peso a estudiantes de semestres avanzados).  
+
+En R se usa la función `weighted.mean(x, w)`, donde:  
+- `x` = variable numérica sobre la que se calcula la media.  
+- `w` = vector de pesos que asigna la importancia relativa de cada observación.  
+
+---
+
+### Ejemplo 1: Media ponderada de horas de cuidado por semestre  
+
+```r
+weighted.mean(datos$horas_cuidado, w = datos$semestre)
+````
+
+**Interpretación del cálculo:**
+Aquí tomamos las horas de cuidado (`horas_cuidado`) y las ponderamos por el **semestre en el que está cada estudiante**.
+Esto significa que un estudiante de **10º semestre pesa más** que uno de **1er semestre** al calcular la media.
+
+**Salida esperada:**
+
+```
+[1] 12.5
+```
+
+**Interpretación (ejemplo inventado):**
+La media ponderada es **12.5 horas**, más alta que la media simple (11.8).
+Esto indica que los estudiantes de semestres avanzados dedican más tiempo al cuidado, y como les dimos más peso, la media global aumenta.
+Un ejemplo ficticio: en universidades de Cali, los estudiantes de últimos semestres suelen compaginar estudio con responsabilidades familiares, lo cual incrementa sus horas de cuidado.
+
+---
+
+### Ejemplo 2: Media ponderada de horas de lectura por edad
+
+```r
+weighted.mean(datos$horas_lectura, w = datos$edad)
+```
+
+**Interpretación del cálculo:**
+Aquí ponderamos las horas de lectura (`horas_lectura`) por la edad.
+Esto significa que los estudiantes más **mayores** tienen más peso en el cálculo que los más jóvenes.
+
+**Salida esperada:**
+
+```
+[1] 6.4
+```
+
+**Interpretación (ejemplo inventado):**
+La media ponderada de lectura es **6.4 horas**, un poco más alta que la media simple (6.0).
+Esto sugiere que los estudiantes mayores leen más que los más jóvenes, y al darles más peso, el promedio aumenta.
+Ejemplo inventado: estudiantes de 25 a 30 años en Cali participan más en **clubes de lectura comunitarios**, lo que eleva sus horas semanales.
+
+---
+
+### ¿Cuándo sirve la media ponderada?
+
+* **Encuestas con muestras desbalanceadas**: si en un estudio de opinión se encuestaron más personas en Cali que en Palmira, los datos deben ponderarse según el tamaño real de la población.
+* **Educación**: calcular el promedio de notas ponderando por los créditos de cada asignatura.
+* **Economía**: calcular un índice de precios al consumidor (IPC), donde cada producto tiene un peso distinto según su importancia en la canasta familiar.
+* **Investigación social**: dar más peso a ciertos grupos de interés (por ejemplo, líderes comunitarios frente a población general).
+
 
