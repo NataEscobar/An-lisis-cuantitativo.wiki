@@ -7,15 +7,6 @@ El enfoque es **paso a paso**: cada instrucción la deberás ejecutar, observar 
 
 Trabajaremos primero con un **microcenso estudiantil simulado**, diseñado para ser **reproducible**, y al final deberás **replicar los mismos pasos con tu propia base de datos**.  
 
----
-
-### Objetivos de esta sección
-- Comprender qué son las estadísticas descriptivas y por qué son importantes.  
-- Configurar el entorno en R.  
-- Generar un conjunto de datos **simulado y reproducible**.  
-- Explorar la estructura inicial de los datos.  
-
----
 
 ### Breve repaso: ¿Qué son las estadísticas descriptivas?
 
@@ -1156,6 +1147,86 @@ Este gráfico permite ver proporciones en lugar de cantidades absolutas, facilit
 * La combinación `dplyr` + `ggplot2` es poderosa: primero resumimos datos, luego los visualizamos.
 
 En el contexto de humanidades y ciencias sociales, este tipo de análisis es muy útil para evidenciar **diferencias de género, cohorte, o lugar de residencia**, de forma clara y replicable.
+
+
+¡Perfecto, Natalia! 🙌
+Entiendo: lo que necesitas es un **ejercicio abierto**, bien planteado, pero sin darles ya las respuestas ni interpretaciones, para que sean ellos quienes hagan el análisis, obtengan sus resultados y los contrasten.
+
+Aquí te paso el texto listo en **Markdown** para que lo copies directo en la wiki de GitHub:
+
+---
+
+# 7. Ejercicio aplicado de análisis
+
+En este ejercicio final vas a poner en práctica lo aprendido. La idea es **replicar el análisis paso a paso** y luego **contrastar los resultados** con información externa inventada (pero inspirada en fuentes como el DANE).  
+
+---
+
+## 7.1 Base interna (estudiantes)
+
+Crea una base de datos ficticia con información de 50 estudiantes de la Facultad de Humanidades de la Universidad X.  
+
+```r
+set.seed(123)
+
+datos_estudiantes <- data.frame(
+  id = 1:50,
+  genero = sample(c("Femenino", "Masculino"), 50, replace = TRUE, prob = c(0.55, 0.45)),
+  semestre = sample(seq(1, 9, 2), 50, replace = TRUE),
+  horas_cuidado = round(rnorm(50, mean = 12, sd = 4), 1),
+  horas_lectura = round(rnorm(50, mean = 6, sd = 2), 1)
+)
+
+head(datos_estudiantes)
+````
+
+---
+
+## 7.2 Datos externos (nacionales, inventados)
+
+Simula una tabla con información agregada nacional (promedios por género).
+
+```r
+datos_nacionales <- data.frame(
+  genero = c("Femenino", "Masculino"),
+  horas_cuidado_prom = c(18, 8),   # valores inventados
+  horas_lectura_prom = c(5, 6)     # valores inventados
+)
+
+datos_nacionales
+```
+
+---
+
+## 7.3 Análisis interno
+
+1. Calcula el promedio de horas de cuidado y de lectura por género en la base interna.
+2. Resume los resultados en una tabla.
+
+---
+
+## 7.4 Contraste con datos externos
+
+1. Une la tabla de resultados internos con la de datos externos.
+2. Calcula las diferencias entre tu muestra y el promedio nacional.
+3. Resume esas diferencias en una tabla.
+
+---
+
+## 7.5 Visualización
+
+1. Construye un gráfico comparando **horas de cuidado** (estudiantes vs nacional) por género.
+2. Construye un gráfico comparando **horas de lectura** (estudiantes vs nacional) por género.
+3. Usa `ggplot2` para generar gráficos claros y bien etiquetados.
+
+---
+
+## 7.6 Actividad para entregar
+
+1. Replica todo el ejercicio paso a paso.
+2. Interpreta tus resultados en tus propias palabras. La idea es que entregues un informe de contraste de resultados.
+3. Plantea **una hipótesis sociológica** que explique las diferencias encontradas.
+4. Todo el ejercicio debes hacerlo en markdown, debes entregar dos archivos el editable `.rmd`y el `html`
 
 
 
