@@ -456,7 +456,6 @@ Aquí te reescribo la parte de **visualización de medidas de tendencia central*
 
 ---
 
-````markdown
 ## 3.8 Visualización de medidas de tendencia central  
 
 Además de calcular los valores numéricos de la media, la mediana y la moda, es importante **ver cómo se ubican estas medidas en la distribución de los datos**.  
