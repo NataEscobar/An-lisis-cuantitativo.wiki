@@ -41,6 +41,7 @@ install.packages(c("tidyverse", "skimr"))
 # Cargar librerías
 library(tidyverse)
 library(skimr)
+```
 
 
 ### 1.2 Crear el dataset simulado
