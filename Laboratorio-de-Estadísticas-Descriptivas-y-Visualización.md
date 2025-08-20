@@ -48,4 +48,35 @@ library(skimr)
 
 Usamos una semilla fija (`set.seed(1234)`) para que todos/as obtengamos exactamente la misma base.
 
+```r
+# --- Reproducibilidad ---
+set.seed(1234)
+
+# --- Tamaño de muestra ---
+n <- 200  # número de estudiantes
+
+# --- Catálogos de categorías ---
+programas <- c("Sociología","Antropología","Historia",
+               "Literatura","Comunicación","Filosofía")
+ciudades  <- c("Cali","Palmira","Jamundí","Yumbo")
+generos   <- c("Mujer","Hombre","No binario","Prefiero no decir")
+
+# --- Generación de variables ---
+datos <- tibble(
+  id = 1:n,
+  edad = pmin(pmax(round(rnorm(n, mean = 21, sd = 3)), 16), 45),
+  genero = sample(generos, n, replace = TRUE, prob = c(.56,.37,.04,.03)),
+  programa = sample(programas, n, replace = TRUE, 
+                    prob = c(.25,.15,.12,.18,.20,.10)),
+  semestre = sample(1:10, n, replace = TRUE, 
+                    prob = c(.12,.12,.12,.10,.10,.10,.09,.09,.08,.08)),
+  ciudad_residencia = sample(ciudades, n, replace = TRUE, prob = c(.7,.15,.1,.05)),
+  horas_cuidado = pmax(0, round(rnorm(n, mean = 12, sd = 8))),
+  horas_lectura = pmax(0, round(rnorm(n, mean = 6, sd = 4))),
+  bienestar = sample(1:10, n, replace = TRUE, prob = c(.02,.03,.05,.05,.1,.2,.2,.15,.12,.08))
+)
+
+# Ver primeras filas
+head(datos)
+```
 
