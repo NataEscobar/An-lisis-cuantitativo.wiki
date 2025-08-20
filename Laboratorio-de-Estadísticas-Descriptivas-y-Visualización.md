@@ -75,8 +75,34 @@ datos <- tibble(
   horas_lectura = pmax(0, round(rnorm(n, mean = 6, sd = 4))),
   bienestar = sample(1:10, n, replace = TRUE, prob = c(.02,.03,.05,.05,.1,.2,.2,.15,.12,.08))
 )
+```
 
+Ahora vamos a visualizar la base de datos
+
+```r
 # Ver primeras filas
 head(datos)
 ```
+
+Salida esperada (primeras 6 filas):
+
+```r
+# A tibble: 6 × 9
+     id  edad genero    programa   semestre ciudad_residencia horas_cuidado horas_lectura bienestar
+  <int> <dbl> <chr>     <chr>         <int> <chr>                     <dbl>         <dbl>     <int>
+1     1    23 Mujer     Filosofía         8 Cali                          7             4         9
+2     2    19 Hombre    Literatura        5 Palmira                      20             8         7
+3     3    22 Mujer     Sociología        1 Cali                          6             5         8
+4     4    19 Mujer     Comunicación      9 Cali                          5             6         6
+5     5    25 Hombre    Filosofía         2 Cali                          0             9         7
+6     6    24 Hombre    Comunicación      9 Cali                         22             2         6
+```
+¿Te salió así?
+
+Cómo leer esta salida:
+* Cada fila es un estudiante.
+* La variable `edad` muestra que en la primera fila el/la estudiante tiene 23 años.
+* `genero` y `programa` son variables categóricas.
+* `horas_cuidado` y `horas_lectura` son números enteros que indican cuántas horas a la semana dedica a cuidado no remunerado o a lectura recreativa.
+* `bienestar es una escala del 1 al 10 que mide percepción de bienestar subjetivo.
 
