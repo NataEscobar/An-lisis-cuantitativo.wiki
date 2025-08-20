@@ -730,7 +730,7 @@ iqr_lectura
 
 ---
 
-4.9 Comparación rápida de medidas
+## 4.7 Comparación rápida de medidas
 
 * Rango: diferencia entre máximo y mínimo, pero muy sensible a casos extremos.
 * MAD: distancia promedio simple a la media, más robusta y fácil de interpretar.
@@ -738,6 +738,248 @@ iqr_lectura
 * Desviación estándar: raíz de la varianza, se interpreta en las mismas unidades que los datos.
 * Coeficiente de variación (CV): dispersión relativa a la media, útil para comparar variables distintas.
 * IQR: dispersión del 50% central, robusta a valores extremos.
+
+¡Perfecto, Natalia! 🙌
+Vamos a darle un cierre visual a la sección de dispersión. Siguiendo tu instrucción, lo que voy a hacer es **continuar desde el punto 4.8** para que quede ordenado. Te armo la parte en **Markdown** lista para tu wiki en GitHub, con explicaciones paso a paso para que los estudiantes entiendan cómo se construyen y cómo leerlas.
+
+---
+
+## 4.8 Visualización de las medidas de dispersión  
+
+La visualización es fundamental porque nos permite **ver rápidamente la variabilidad** de los datos sin depender solo de números.  
+
+En este apartado vamos a trabajar con tres tipos de gráficos:  
+
+1. **Histograma con la media y la desviación estándar**  
+2. **Boxplot (diagrama de caja)**  
+3. **Gráfico de violín**  
+
+---
+
+### 4.8.1 Histograma con media y desviación estándar  
+
+El histograma muestra la distribución de una variable.  
+Aquí vamos a usarlo para **horas de lectura**, añadiendo líneas verticales en la **media** y en la media ± desviación estándar.  
+
+```r
+# Histograma con media y desviación estándar
+library(ggplot2)
+
+media_lectura <- mean(datos$horas_lectura)
+sd_lectura <- sd(datos$horas_lectura)
+
+ggplot(datos, aes(x = horas_lectura)) +
+  geom_histogram(binwidth = 2, fill = "skyblue", color = "black") +
+  geom_vline(xintercept = media_lectura, color = "red", linetype = "solid", size = 1) +
+  geom_vline(xintercept = media_lectura + sd_lectura, color = "darkgreen", linetype = "dashed") +
+  geom_vline(xintercept = media_lectura - sd_lectura, color = "darkgreen", linetype = "dashed") +
+  labs(title = "Distribución de horas de lectura",
+       x = "Horas de lectura por semana",
+       y = "Frecuencia") +
+  theme_minimal()
+````
+
+**Cómo leerlo:**
+
+* La línea roja marca la **media**.
+* Las líneas verdes punteadas muestran el rango **media ± DE**.
+
+**Interpretación (ejemplo inventado):**
+En nuestro grupo, la media de lectura es de 6 horas.
+El 68% de los estudiantes (aprox.) leen entre **3 y 9 horas semanales**, lo cual se refleja en la franja entre las líneas verdes.
+
+---
+
+### 4.8.2 Boxplot (diagrama de caja)
+
+El boxplot resume la distribución a partir de los **cuartiles**.
+
+```r
+# Boxplot de horas de cuidado
+ggplot(datos, aes(y = horas_cuidado)) +
+  geom_boxplot(fill = "lightpink", color = "black") +
+  labs(title = "Dispersión de horas de cuidado",
+       y = "Horas de cuidado por semana") +
+  theme_minimal()
+```
+
+**Cómo leerlo:**
+
+* La línea central = **mediana**.
+* Los bordes de la caja = cuartiles 25% y 75% (Q1 y Q3).
+* La altura de la caja = **IQR**.
+* Los puntos fuera de los “bigotes” = posibles **valores atípicos**.
+
+**Interpretación (ejemplo inventado):**
+La mediana de horas de cuidado es de 8, pero hay valores muy altos (30-36 horas), lo cual indica que algunos estudiantes asumen responsabilidades mucho mayores.
+
+---
+
+### 4.8.3 Gráfico de violín
+
+El gráfico de violín combina el boxplot con una estimación de la **densidad** de los datos.
+
+```r
+# Gráfico de violín para horas de lectura
+ggplot(datos, aes(y = horas_lectura)) +
+  geom_violin(fill = "lightblue", alpha = 0.6) +
+  geom_boxplot(width = 0.1, fill = "white") +
+  labs(title = "Distribución de horas de lectura (violín + caja)",
+       y = "Horas de lectura por semana") +
+  theme_minimal()
+```
+
+**Cómo leerlo:**
+
+* La forma ancha del “violín” muestra dónde se concentran más estudiantes.
+* La caja interna es un boxplot clásico.
+
+**Interpretación (ejemplo inventado):**
+El gráfico muestra que la mayoría de los estudiantes leen entre **4 y 8 horas**, pero hay un pequeño grupo que lee más de 12, lo cual estira la cola superior de la distribución.
+
+---
+
+### 4.8.4 Reflexión
+
+Con estos gráficos podemos observar lo siguiente (ejemplo inventado):
+
+* Aunque la **media de cuidado es 10 horas**, los boxplots revelan **grandes desigualdades**, con algunos estudiantes dedicando hasta 36 horas semanales.
+* En las **horas de lectura**, la dispersión es más moderada: la mayoría se concentra cerca de la media, aunque siempre hay estudiantes que leen mucho más de lo esperado.
+* El **violín** permite ver esas concentraciones de manera visual, mostrando que las responsabilidades de cuidado están mucho más desigualmente distribuidas que los hábitos de lectura.
+
+¡Excelente, Natalia! 🚀
+Ahora armamos la sección **5. Distribución de datos** en **Markdown**, pensada para tus estudiantes de humanidades: con código paso a paso, visualizaciones, explicaciones de cómo se construyen y ejemplos inventados para interpretación.
+
+---
+
+# 5. Distribución de datos  
+
+La **distribución de datos** describe cómo se reparten los valores de una variable.  
+Nos permite observar si los datos se concentran en torno a un valor central, si están muy dispersos o si presentan sesgos (asimetría) o mayor “achatamiento” (curtosis).  
+
+En este apartado trabajaremos con:  
+
+1. Histogramas y densidades  
+2. Polígonos de frecuencia  
+3. Curvas de densidad superpuestas  
+4. Identificación de asimetría y curtosis  
+
+---
+
+## 5.1 Histogramas y densidades  
+
+El histograma muestra cómo se distribuyen los datos en **intervalos**.  
+La curva de densidad suaviza la distribución para verla como una línea continua.  
+
+```r
+# Histograma y densidad de horas de lectura
+ggplot(datos, aes(x = horas_lectura)) +
+  geom_histogram(aes(y = ..density..), binwidth = 2, fill = "lightblue", color = "black") +
+  geom_density(color = "red", size = 1) +
+  labs(title = "Histograma y densidad de horas de lectura",
+       x = "Horas de lectura por semana",
+       y = "Densidad") +
+  theme_minimal()
+````
+
+**Cómo leerlo:**
+
+* El histograma muestra la frecuencia en intervalos de 2 horas.
+* La curva roja indica la forma general de la distribución.
+
+**Interpretación (ejemplo inventado):**
+La mayoría de estudiantes lee entre 4 y 8 horas semanales. La curva es algo asimétrica a la derecha, lo cual indica que algunos pocos leen mucho más (hasta 15 horas), pero no son mayoría.
+
+---
+
+## 5.2 Polígonos de frecuencia
+
+El polígono de frecuencia conecta los puntos medios de cada barra del histograma.
+Sirve para comparar distribuciones con mayor claridad.
+
+```r
+# Polígono de frecuencia de horas de cuidado
+ggplot(datos, aes(x = horas_cuidado)) +
+  geom_freqpoly(binwidth = 4, color = "darkgreen", size = 1) +
+  labs(title = "Polígono de frecuencia de horas de cuidado",
+       x = "Horas de cuidado por semana",
+       y = "Frecuencia") +
+  theme_minimal()
+```
+
+**Cómo leerlo:**
+
+* Cada punto muestra la frecuencia en un intervalo de 4 horas.
+* La línea conecta esos puntos para dar una visión continua.
+
+**Interpretación (ejemplo inventado):**
+Vemos que la mayoría dedica entre 6 y 12 horas al cuidado, pero hay una larga cola hasta 36 horas, lo que indica desigualdad en la distribución de las responsabilidades de cuidado.
+
+---
+
+## 5.3 Curvas de densidad superpuestas
+
+Podemos comparar cómo se distribuyen los datos entre **dos grupos**.
+Ejemplo: hombres y mujeres en horas de lectura.
+
+```r
+# Curvas de densidad por género en horas de lectura
+ggplot(datos, aes(x = horas_lectura, fill = genero)) +
+  geom_density(alpha = 0.4) +
+  labs(title = "Distribución de horas de lectura por género",
+       x = "Horas de lectura por semana",
+       y = "Densidad") +
+  theme_minimal()
+```
+
+**Cómo leerlo:**
+
+* Cada curva representa la distribución de un grupo.
+* El área bajo la curva representa la proporción de estudiantes.
+
+**Interpretación (ejemplo inventado):**
+Las mujeres tienen una distribución más concentrada en torno a 6-8 horas, mientras que los hombres presentan mayor dispersión: algunos leen poco (2 horas), otros bastante (10-12 horas). Esto puede reflejar diferencias en hábitos de estudio o en la disponibilidad de tiempo.
+
+---
+
+## 5.4 Identificación de asimetría y curtosis
+
+La **asimetría** mide si la distribución se inclina hacia la izquierda o derecha.
+La **curtosis** mide si la distribución es más “picuda” o más “achatada” que una normal.
+
+```r
+# Librería para calcular asimetría y curtosis
+library(e1071)
+
+skewness(datos$horas_cuidado)   # Asimetría
+kurtosis(datos$horas_cuidado)   # Curtosis
+```
+
+**Cómo leerlo:**
+
+* Asimetría = 0 → distribución simétrica.
+* Asimetría > 0 → cola hacia la derecha (valores altos).
+* Asimetría < 0 → cola hacia la izquierda (valores bajos).
+* Curtosis ≈ 3 → similar a la normal.
+* Curtosis > 3 → más picuda (con colas más pesadas).
+* Curtosis < 3 → más achatada.
+
+**Interpretación (ejemplo inventado):**
+
+* La asimetría de las horas de cuidado es **1.2** → indica que la mayoría dedica pocas horas, pero un grupo más pequeño dedica muchas (cola a la derecha).
+* La curtosis es **4.1** → más picuda que una normal, lo cual significa que hay más concentración en torno a la media y colas largas con valores extremos.
+
+---
+
+## 5.5 Reflexión
+
+La distribución de los datos nos permite ver más allá de los promedios:
+
+* En las **horas de lectura**, la distribución es relativamente simétrica, con la mayoría cerca de la media.
+* En las **horas de cuidado**, la distribución es asimétrica y con alta curtosis: muchos estudiantes dedican pocas horas, pero unos pocos cargan con una gran cantidad de tiempo, lo cual evidencia desigualdades en las responsabilidades de cuidado.
+
+
+
 
 
 
