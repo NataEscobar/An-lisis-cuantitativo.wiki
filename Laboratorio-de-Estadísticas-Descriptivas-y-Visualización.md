@@ -42,7 +42,7 @@ install.packages(c("tidyverse", "skimr"))
 library(tidyverse)
 library(skimr)
 ```
-
+---
 
 ### 1.2 Crear el dataset simulado
 
@@ -77,6 +77,8 @@ datos <- tibble(
 )
 ```
 
+---
+
 Ahora vamos a visualizar la base de datos
 
 ```r
@@ -105,4 +107,14 @@ Cómo leer esta salida:
 * `genero` y `programa` son variables categóricas.
 * `horas_cuidado` y `horas_lectura` son números enteros que indican cuántas horas a la semana dedica a cuidado no remunerado o a lectura recreativa.
 * `bienestar es una escala del 1 al 10 que mide percepción de bienestar subjetivo.
+
+---
+
+### 1.3 Explorar la estructura de los datos
+
+Ejecuta:
+```r
+# Estructura de la base
+str(datos)
+````
 
