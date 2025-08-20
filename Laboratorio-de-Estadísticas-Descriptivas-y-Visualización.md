@@ -142,3 +142,77 @@ Cómo leer esta salida:
 * `chr` → texto (carácter).
 
 Así identificamos qué variables son numéricas (edad, horas, bienestar) y cuáles categóricas (género, programa, ciudad).
+
+---
+
+```r
+# Dimensiones de la base
+dim(datos)
+````
+Salida esperada:
+
+```r
+[1] 200   9
+````
+
+Cómo leer esta salida:
+
+El primer número (`200`) → cantidad de observaciones.
+El segundo número (`9) → cantidad de variables.
+
+---
+
+# Resumen descriptivo rápido
+Ejecuta:
+
+```r
+# Resumen descriptivo rápido
+skim(datos)
+````
+Salida esperada (extracto):
+
+```r
+── Data Summary ────────────────────────
+                           Values
+Name                       datos
+Number of rows             200
+Number of columns          9
+_______________________
+Column type frequency:
+  character                3
+  numeric                  6
+________________________
+Variable type: character
+  skim_variable n_missing complete_rate n_unique
+1 genero                0             1        4
+2 programa              0             1        6
+3 ciudad_residencia     0             1        4
+
+Variable type: numeric
+  skim_variable   mean    sd  p0  p25  p50  p75 p100
+1 edad           21.2   3.05 16   19   21   23   32
+2 semestre        5.5   2.84  1    3    6    8   10
+3 horas_cuidado  11.8   8.09  0    6   11   17   37
+4 horas_lectura   6.0   4.04  0    3    6    9   17
+5 bienestar       6.3   1.92  1    5    6    8   10
+````
+
+### Cómo leer esta salida
+
+- `n_missing = 0` → no hay valores perdidos.  
+- `n_unique` en categóricas → cuántas categorías distintas hay (ej: `genero` tiene 4).  
+- En variables numéricas aparecen medidas básicas:  
+  - `mean` → promedio. Ej: en `horas_cuidado` es **11.8 horas semanales**.  
+  - `sd` → desviación estándar, mide la dispersión (en `horas_cuidado` es 8.09, lo que muestra bastante variabilidad).  
+  - `p0`, `p25`, `p50`, `p75`, `p100` → percentiles (mínimo, cuartiles y máximo).  
+  - Ejemplo: en `horas_lectura`, el 50% de los estudiantes leen **6 horas o menos** por semana.  
+
+---
+
+### Preguntas de reflexión
+
+1. Según `skim()`, ¿qué variable tiene mayor variabilidad?  
+2. ¿Qué porcentaje aproximado de estudiantes tiene menos de 5 horas de lectura semanal?  
+3. ¿Cuál es la moda de la variable `programa` (el programa más frecuente)?  
+4. ¿Por qué crees que es útil separar variables numéricas y categóricas desde el inicio?  
+
