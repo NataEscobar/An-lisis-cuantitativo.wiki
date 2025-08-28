@@ -81,14 +81,14 @@ Salida esperada (primeras 6 filas):
 
 ```r
 # A tibble: 6 × 9
-     id  edad genero    programa   semestre ciudad_residencia horas_cuidado horas_lectura bienestar
-  <int> <dbl> <chr>     <chr>         <int> <chr>                     <dbl>         <dbl>     <int>
-1     1    23 Mujer     Filosofía         8 Cali                          7             4         9
-2     2    19 Hombre    Literatura        5 Palmira                      20             8         7
-3     3    22 Mujer     Sociología        1 Cali                          6             5         8
-4     4    19 Mujer     Comunicación      9 Cali                          5             6         6
-5     5    25 Hombre    Filosofía         2 Cali                          0             9         7
-6     6    24 Hombre    Comunicación      9 Cali                         22             2         6
+     id  edad genero programa     semestre ciudad_residencia horas_cuidado
+  <int> <dbl> <chr>  <chr>           <int> <chr>                     <dbl>
+1     1    17 Hombre Comunicación        2 Palmira                      15
+2     2    22 Mujer  Sociología         10 Cali                         17
+3     3    24 Hombre Sociología          5 Cali                          0
+4     4    16 Hombre Literatura          1 Cali                         18
+5     5    22 Hombre Comunicación        1 Palmira                      12
+6     6    23 Mujer  Comunicación        4 Cali                         11
 ```
 ¿Te salió así?
 
